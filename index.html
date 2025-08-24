@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="#" class="card-link">Card link</a>
+    <a href="#" class="card-link">Another link</a>
+    <div class="card" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title" data-number="100">Card title</h5>
+            <h6 class="card-subtitle mb-2 text-muted">Card subtitle</h6>
+            <p class="card-text" data-number="50">
+                Some quick example text to build on the card title and make
+                up the bulk
+                of the card's
+                content.
+            </p>
+            <a href="#" id="super_link" class="card-link">Card link</a>
+            <a href="#" class="card-link" data-number="50">Another link</a>
+        </div>
+    </div>
+
+    <script>
+//      1. Найдите элемент по id, используя getElementById, элемент с id равным
+//         "super_link" и выведите этот элемент в консоль.
+        const idEl = document.getElementById('super_link');
+        console.log(idEl);
+
+//      2. Внутри всех элементов на странице, которые имеют класс card-link,
+//         поменяйте текст внутри элемента на "ссылка".
+        const cardLinkEl = document.querySelectorAll('.card-link');
+        cardLinkEl.forEach(element => {
+            element.textContent = 'Ссылка';
+        });
+        console.log(cardLinkEl);
+
+//      3. Найдите все элементы на странице с классом card-link, которые лежат в
+//         элементе с классом card-body, и выведите полученную коллекцию в консоль
+    // МОЙ ВАРИАНТ:
+        const cardBodyParent = document.querySelector('.card-body');
+        const cardBodyChild = cardBodyParent.querySelectorAll('.card-link');
+        console.log(cardBodyChild);
+
+    // ЭТАЛОН:
+        const cardBody = document.querySelectorAll('.card-body .card-link');
+        console.log(cardBody);
+
+//      4. Найдите первый попавшийся элемент на странице, у которого есть атрибут
+//         data-number со значением 50, и выведите его в консоль.
+        const dataNumber = document.querySelector('[data-number="50"]');
+        console.log(dataNumber);
+
+//      5. Выведите содержимое тега title в консоль.
+        const titleEl = document.querySelector('title');
+        console.log(titleEl);
+        console.log(titleEl ? titleEl.textContent : "Тег title не найден"); // эталон
+        console.log(document.title);
+
+//      6. Получите элемент с классом card-title и выведите его родительский узел в консоль.
+        const cardTitleChild = document.querySelector('.card-title');
+        console.log(cardTitleChild.parentNode);
+
+//      7. Создайте тег <p>, запишите внутри него текст "Привет" и добавьте созданный
+//         тег в начало элемента, который имеет класс card.
+        const cardParent = document.querySelector('.card');
+        const newElChild = document.createElement('p');
+        newElChild.textContent = 'Привет';
+        // cardParent.prepend(newElChild); // мой вариант
+        cardParent.insertBefore(newElChild, cardParent.firstChild); // эталон
+
+//      8. Удалите тег h6 на странице.
+        const h6Tag = document.querySelector("h6");
+        if (h6Tag) {
+            h6Tag.remove();
+        }
+    </script>
+</body>
+</html>
